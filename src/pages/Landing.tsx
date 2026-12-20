@@ -261,7 +261,14 @@ export default function Landing() {
         <header className="fixed inset-x-0 top-0 z-50 h-20 border-b-2 border-black bg-[#ffe17c]">
           <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             {/* Left: Logo */}
-            <Link to="/" className="flex items-center gap-3 shrink-0">
+            <Link
+              to="/"
+              onClick={() => {
+                setIsMobileNavOpen(false);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="flex items-center gap-3 shrink-0"
+            >
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#ffe17c] bg-black ring-2 ring-black">
                 <BookmarkIcon className="h-5 w-5 text-[#ffe17c]" />
               </div>
@@ -390,7 +397,10 @@ export default function Landing() {
         </header>
 
         {/* Hero Section */}
-        <section className="neo-dot-pattern border-b-2 border-black bg-[#ffe17c] pb-16 pt-32 sm:pb-24 sm:pt-36">
+        <section
+          id="hero"
+          className="neo-dot-pattern border-b-2 border-black bg-[#ffe17c] pb-16 pt-32 sm:pb-24 sm:pt-36"
+        >
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
             {/* Left Column */}
             <div className="space-y-7 lg:col-span-7">
@@ -1013,7 +1023,7 @@ export default function Landing() {
         {/* Footer */}
         <footer className="bg-[#171e19] py-16 text-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {/* Col 1: Brand */}
               <div>
                 <div className="mb-4 flex items-center gap-3">
@@ -1119,45 +1129,13 @@ export default function Landing() {
                   </li>
                 </ul>
               </div>
+            </div>
 
-              {/* Col 4: Socials */}
-              <div>
-                <h4 className="mb-4 font-display text-sm font-extrabold uppercase tracking-wider text-[#ffe17c]">
-                  Connect
-                </h4>
-                <div className="flex items-center gap-3">
-                  <a
-                    href="https://twitter.com/intent/tweet?text=Boost%20your%20Google%20Online%20Profile%20with%20TrueRepp&url=https://truerepp.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Share on X"
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-600 bg-[#272727] text-xs font-extrabold text-white transition-colors hover:border-black hover:bg-[#ffe17c] hover:text-black"
-                  >
-                    X
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/sharing/share-offsite/?url=https://truerepp.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Share on LinkedIn"
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-600 bg-[#272727] text-xs font-extrabold text-white transition-colors hover:border-black hover:bg-[#ffe17c] hover:text-black"
-                  >
-                    IN
-                  </a>
-                  <a
-                    href="https://www.facebook.com/sharer/sharer.php?u=https://truerepp.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Share on Facebook"
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-600 bg-[#272727] text-xs font-extrabold text-white transition-colors hover:border-black hover:bg-[#ffe17c] hover:text-black"
-                  >
-                    FB
-                  </a>
-                </div>
-                <p className="mt-4 text-xs font-medium text-[#b7c6c2]/70">
-                  © {new Date().getFullYear()} TrueRepp. All rights reserved.
-                </p>
-              </div>
+            <div className="mt-12 flex flex-col gap-3 border-t border-zinc-800 pt-6 text-xs font-medium text-[#b7c6c2]/70 sm:flex-row sm:items-center sm:justify-between">
+              <p>
+                © {new Date().getFullYear()} TrueRepp. All rights reserved.
+              </p>
+              <p>Built for modern local businesses.</p>
             </div>
           </div>
         </footer>

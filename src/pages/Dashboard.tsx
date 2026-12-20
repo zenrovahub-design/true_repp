@@ -42,6 +42,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import {
   BarChart3,
+  BookOpen,
   Calendar,
   Check,
   ChevronRight,
@@ -1090,14 +1091,25 @@ export default function Dashboard() {
               size="sm"
               variant="outline"
               onClick={() => setHelpModalOpen(true)}
-              className="h-9 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 px-2.5 sm:px-3 text-xs font-semibold shadow-2xs transition-all flex items-center gap-1.5 active:scale-[0.98]"
+              className="h-9 rounded-xl border-2 border-black bg-white hover:bg-white text-black px-2.5 sm:px-3 text-xs font-bold transition-all flex items-center gap-1.5"
               title="Need Help?"
             >
-              <HelpCircle className="h-3.5 w-3.5 text-slate-500" />
+              <HelpCircle className="h-3.5 w-3.5 text-black" />
               <span className="hidden sm:inline">Need Help?</span>
             </Button>
 
-            <div className="h-4.5 w-px bg-slate-200/90 mx-0.5 hidden sm:block" />
+            {/* How to Use Website Documentation Button */}
+            <Button
+              size="sm"
+              onClick={() => navigate("/how-to-use")}
+              className="neo-push-btn-sm h-9 bg-black hover:bg-black text-[#ffe17c] px-2.5 sm:px-3.5 text-xs font-bold flex items-center gap-1.5"
+              title="How to use this website"
+            >
+              <BookOpen className="h-3.5 w-3.5 text-[#ffe17c]" />
+              <span className="hidden sm:inline">How to Use</span>
+            </Button>
+
+            <div className="h-5 w-[2px] bg-black/20 mx-0.5 hidden sm:block" />
 
             {/* Profile Avatar Quick Dropdown Menu */}
             <div className="relative shrink-0" ref={profileMenuRef}>

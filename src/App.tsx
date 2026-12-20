@@ -15,6 +15,7 @@ import NotFound from "./pages/NotFound";
 import InfoPage from "./pages/InfoPage";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import PaymentFailed from "./pages/PaymentFailed";
+import HowToUse from "./pages/HowToUse";
 
 const queryClient = new QueryClient();
 
@@ -56,6 +57,7 @@ const App = () => (
             <Route path="/security" element={<InfoPage pageKey="security" />} />
             <Route path="/payment/success" element={<PaymentSuccess />} />
             <Route path="/payment/failed" element={<PaymentFailed />} />
+            <Route path="/how-to-use" element={<HowToUse />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>
