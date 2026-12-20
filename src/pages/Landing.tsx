@@ -262,8 +262,8 @@ export default function Landing() {
           <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
             {/* Left: Logo */}
             <Link to="/" className="flex items-center gap-3 shrink-0">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-black bg-black">
-                <Zap className="h-5 w-5 fill-[#ffe17c] text-[#ffe17c]" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#ffe17c] bg-black ring-2 ring-black">
+                <BookmarkIcon className="h-5 w-5 text-[#ffe17c]" />
               </div>
               <span className="font-display text-2xl font-extrabold tracking-tight text-black">
                 TrueRepp
@@ -1014,8 +1014,8 @@ export default function Landing() {
               {/* Col 1: Brand */}
               <div>
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#ffe17c] bg-black">
-                    <Zap className="h-5 w-5 fill-[#ffe17c] text-[#ffe17c]" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#ffe17c] bg-black">
+                    <BookmarkIcon className="h-5 w-5 text-[#ffe17c]" />
                   </div>
                   <span className="font-display text-2xl font-extrabold tracking-tight text-white">
                     TrueRepp
@@ -1160,5 +1160,18 @@ export default function Landing() {
         </footer>
       </div>
     </>
+  );
+}
+
+function BookmarkIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M5 2h14a1 1 0 0 1 1 1v19l-8-5-8 5V3a1 1 0 0 1 1-1z" />
+    </svg>
   );
 }
