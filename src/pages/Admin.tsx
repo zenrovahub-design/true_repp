@@ -243,13 +243,8 @@ export default function Admin() {
 
   if (authLoading || loading) {
     return (
-      <div
-        className="flex min-h-screen items-center justify-center bg-fixed bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `linear-gradient(rgba(248, 250, 252, 0.45), rgba(248, 250, 252, 0.62)), url(${dashboardBg})`,
-        }}
-      >
-        <div className="rounded-2xl border border-white/85 bg-white/80 px-5 py-4 text-slate-600 shadow-sm backdrop-blur-md">
+      <div className="neo-dot-pattern flex min-h-screen items-center justify-center bg-[#ffe17c] font-body">
+        <div className="rounded-2xl border-2 border-black bg-white px-6 py-4 font-bold text-black neo-shadow-sm">
           <div className="animate-pulse">Loading admin portal...</div>
         </div>
       </div>
@@ -258,18 +253,16 @@ export default function Admin() {
 
   if (!isAdmin) {
     return (
-      <div
-        className="flex min-h-screen items-center justify-center bg-fixed bg-cover bg-center bg-no-repeat px-4"
-        style={{
-          backgroundImage: `linear-gradient(rgba(248, 250, 252, 0.45), rgba(248, 250, 252, 0.62)), url(${dashboardBg})`,
-        }}
-      >
-        <Card className="w-full max-w-md border border-white/90 bg-white/85 text-center shadow-xl backdrop-blur-md">
-          <CardContent className="py-10 space-y-4">
-            <p className="text-destructive font-medium">
+      <div className="neo-dot-pattern flex min-h-screen items-center justify-center bg-[#ffe17c] px-4 font-body">
+        <Card className="w-full max-w-md rounded-2xl border-2 border-black bg-white text-center neo-shadow-xl">
+          <CardContent className="space-y-4 py-10">
+            <p className="font-bold text-destructive">
               Access denied. Super admin credentials required.
             </p>
-            <Button onClick={() => navigate("/admin/login")}>
+            <Button
+              className="neo-push-btn-sm bg-black font-bold text-white hover:bg-black"
+              onClick={() => navigate("/admin/login")}
+            >
               Go to Admin Login
             </Button>
           </CardContent>
@@ -281,30 +274,27 @@ export default function Admin() {
   return (
     <>
       <SEO title="Admin Portal | TrueRepp" noindex />
-      <div
-        className="min-h-screen overflow-x-clip bg-fixed bg-cover bg-center bg-no-repeat text-slate-950"
-      style={{
-        backgroundImage: `linear-gradient(rgba(248, 250, 252, 0.42), rgba(248, 250, 252, 0.56)), url(${dashboardBg})`,
-      }}
-    >
-      <header className="sticky inset-x-0 top-0 z-30 bg-transparent px-3 pt-3 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl rounded-[1.7rem] border border-slate-300/80 bg-slate-100/90 px-3 py-3 shadow-sm backdrop-blur-md sm:rounded-[2rem] sm:px-4">
+      <div className="min-h-screen overflow-x-clip bg-[#f4f4f5] font-body text-black">
+      <header className="sticky inset-x-0 top-0 z-30 border-b-2 border-black bg-[#ffe17c] px-3 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="flex items-center gap-3">
-              <Shield className="h-7 w-7 text-slate-900" />
-              <p className="text-base font-bold tracking-tight text-slate-900 sm:text-2xl">
-                True Repp Admin
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-black bg-black">
+                <Shield className="h-5 w-5 text-[#ffe17c]" />
+              </div>
+              <p className="font-display text-xl font-extrabold tracking-tight text-black sm:text-2xl">
+                TrueRepp Admin
               </p>
             </div>
 
             <div className="ml-auto flex w-full items-center gap-2 sm:w-auto sm:flex-row sm:items-center">
-              <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto rounded-xl border border-slate-300/80 bg-white/75 p-1 backdrop-blur-sm sm:w-auto sm:flex-none">
+              <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto rounded-xl border-2 border-black bg-white p-1 neo-shadow-sm sm:w-auto sm:flex-none">
                 <button
                   onClick={() => setActiveTab("overview")}
-                  className={`rounded-lg px-3 py-2 text-sm font-semibold transition sm:px-3.5 ${
+                  className={`rounded-lg px-3 py-2 text-sm font-bold transition sm:px-3.5 ${
                     activeTab === "overview"
-                      ? "bg-teal-600 text-white shadow-sm"
-                      : "text-slate-700 hover:bg-white hover:text-teal-700"
+                      ? "bg-black text-[#ffe17c]"
+                      : "text-black hover:bg-[#ffe17c]/40"
                   }`}
                 >
                   <span className="inline-flex items-center gap-2">
@@ -314,10 +304,10 @@ export default function Admin() {
                 </button>
                 <button
                   onClick={() => setActiveTab("clients")}
-                  className={`rounded-lg px-3 py-2 text-sm font-semibold transition sm:px-3.5 ${
+                  className={`rounded-lg px-3 py-2 text-sm font-bold transition sm:px-3.5 ${
                     activeTab === "clients"
-                      ? "bg-teal-600 text-white shadow-sm"
-                      : "text-slate-700 hover:bg-white hover:text-teal-700"
+                      ? "bg-black text-[#ffe17c]"
+                      : "text-black hover:bg-[#ffe17c]/40"
                   }`}
                 >
                   <span className="inline-flex items-center gap-2">
@@ -327,10 +317,10 @@ export default function Admin() {
                 </button>
                 <button
                   onClick={() => setActiveTab("settings")}
-                  className={`rounded-lg px-3 py-2 text-sm font-semibold transition sm:px-3.5 ${
+                  className={`rounded-lg px-3 py-2 text-sm font-bold transition sm:px-3.5 ${
                     activeTab === "settings"
-                      ? "bg-teal-600 text-white shadow-sm"
-                      : "text-slate-700 hover:bg-white hover:text-teal-700"
+                      ? "bg-black text-[#ffe17c]"
+                      : "text-black hover:bg-[#ffe17c]/40"
                   }`}
                 >
                   <span className="inline-flex items-center gap-2">
@@ -345,17 +335,17 @@ export default function Admin() {
               <Button
                 variant="outline"
                 size="sm"
-                className="border-slate-300 bg-white/85 text-slate-800 hover:bg-white"
+                className="neo-push-btn-sm bg-white font-bold text-black hover:bg-white"
                 onClick={() => navigate("/dashboard")}
               >
-                <LayoutDashboard className="mr-2 h-4 w-4 text-teal-600" />
+                <LayoutDashboard className="mr-2 h-4 w-4 text-black" />
                 Client View
               </Button>
 
               <Button
                 variant="outline"
                 size="sm"
-                className="border-slate-300 bg-white/85"
+                className="neo-push-btn-sm bg-black font-bold text-white hover:bg-black hover:text-white"
                 onClick={async () => {
                   await signOut();
                   navigate("/admin/login");

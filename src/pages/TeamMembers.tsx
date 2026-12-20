@@ -250,13 +250,8 @@ export default function TeamMembers() {
 
   if (authLoading || isLoading) {
     return (
-      <div
-        className="flex min-h-screen items-center justify-center bg-fixed bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `linear-gradient(rgba(248, 250, 252, 0.45), rgba(248, 250, 252, 0.62)), url(${dashboardBg})`,
-        }}
-      >
-        <div className="rounded-2xl border border-white/85 bg-white/80 px-5 py-4 text-slate-600 shadow-sm backdrop-blur-md">
+      <div className="neo-dot-pattern flex min-h-screen items-center justify-center bg-[#ffe17c] font-body">
+        <div className="rounded-2xl border-2 border-black bg-white px-6 py-4 font-bold text-black neo-shadow-sm">
           <div className="animate-pulse">Loading team members...</div>
         </div>
       </div>
@@ -266,42 +261,37 @@ export default function TeamMembers() {
   return (
     <>
       <SEO title="Team Members | TrueRepp" noindex />
-      <div
-        className="min-h-screen overflow-x-clip bg-fixed bg-cover bg-center bg-no-repeat text-slate-950"
-      style={{
-        backgroundImage: `linear-gradient(rgba(248, 250, 252, 0.42), rgba(248, 250, 252, 0.56)), url(${dashboardBg})`,
-      }}
-    >
+      <div className="min-h-screen overflow-x-clip bg-[#f4f4f5] font-body text-black">
       <main className="px-3 pb-10 pt-6 sm:px-6 sm:pt-8 lg:px-8">
         <div className="mx-auto max-w-5xl space-y-6">
-          <section className="relative overflow-hidden rounded-3xl border-2 border-slate-400/80 bg-gradient-to-br from-white/90 to-slate-50/80 px-4 py-5 shadow-sm backdrop-blur-md sm:px-8 sm:py-6">
+          <section className="relative overflow-hidden rounded-3xl border-2 border-black bg-[#ffe17c] px-4 py-5 neo-shadow-lg sm:px-8 sm:py-6">
             <Button
               variant="outline"
               size="sm"
-              className="mb-4 border-slate-300 bg-white/85"
+              className="neo-push-btn-sm mb-4 bg-white font-bold text-black hover:bg-white"
               onClick={() => navigate("/dashboard/configuration")}
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to Settings
             </Button>
 
-            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-blue-700">
+            <p className="inline-block rounded-full border-2 border-black bg-white px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-black">
               Team Management
             </p>
-            <h1 className="mt-2 text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">
+            <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-black sm:text-4xl">
               {isAddMode
                 ? "Add Team Member"
                 : isEditMode
                   ? "Edit Team Member"
                   : "Team Members"}
             </h1>
-            <p className="mt-3 max-w-2xl text-base text-slate-600 sm:text-lg">
+            <p className="mt-2 max-w-2xl text-base font-medium text-black/80 sm:text-lg">
               {business?.name} on {selectedPlan} plan: {teamMembers.length}/
               {teamMemberLimit} seats used
             </p>
-            <div className="mt-4 h-2 rounded-full bg-slate-200">
+            <div className="mt-4 h-3 overflow-hidden rounded-full border-2 border-black bg-white">
               <div
-                className="h-2 rounded-full bg-gradient-to-r from-blue-600 to-teal-600"
+                className="h-full bg-[#171e19]"
                 style={{
                   width: `${Math.min(100, Math.round((teamMembers.length / teamMemberLimit) * 100))}%`,
                 }}
@@ -310,7 +300,7 @@ export default function TeamMembers() {
           </section>
 
           {!isFormMode && (
-            <Card className="glass-card glass-card-hover border-2 border-slate-300/80">
+            <Card className="glass-card glass-card-hover">
               <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <CardTitle className="flex items-center gap-2">

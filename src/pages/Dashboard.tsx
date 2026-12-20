@@ -803,13 +803,8 @@ export default function Dashboard() {
 
   if (authLoading || loading) {
     return (
-      <div
-        className="flex min-h-screen items-center justify-center bg-fixed bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `linear-gradient(rgba(248, 250, 252, 0.45), rgba(248, 250, 252, 0.62)), url(${dashboardBg})`,
-        }}
-      >
-        <div className="rounded-2xl border border-white/85 bg-white/80 px-5 py-4 text-slate-600 shadow-sm backdrop-blur-md">
+      <div className="neo-dot-pattern flex min-h-screen items-center justify-center bg-[#ffe17c] font-body">
+        <div className="rounded-2xl border-2 border-black bg-white px-6 py-4 font-bold text-black neo-shadow-sm">
           <div className="animate-pulse">Loading dashboard...</div>
         </div>
       </div>
@@ -818,16 +813,13 @@ export default function Dashboard() {
 
   if (business && !business.subscription_active) {
     return (
-      <div
-        className="flex min-h-screen items-center justify-center bg-fixed bg-cover bg-center bg-no-repeat px-4"
-        style={{
-          backgroundImage: `linear-gradient(rgba(248, 250, 252, 0.45), rgba(248, 250, 252, 0.62)), url(${dashboardBg})`,
-        }}
-      >
-        <Card className="w-full max-w-md border border-white/90 bg-white/85 text-center shadow-xl backdrop-blur-md">
+      <div className="neo-dot-pattern flex min-h-screen items-center justify-center bg-[#ffe17c] px-4 font-body">
+        <Card className="w-full max-w-md rounded-2xl border-2 border-black bg-white text-center neo-shadow-xl">
           <CardHeader>
-            <CardTitle>Subscription Inactive</CardTitle>
-            <CardDescription>
+            <CardTitle className="font-display text-2xl font-extrabold text-black">
+              Subscription Inactive
+            </CardTitle>
+            <CardDescription className="font-medium text-black/75">
               Please activate your subscription to access the dashboard.
             </CardDescription>
           </CardHeader>
@@ -839,34 +831,31 @@ export default function Dashboard() {
   return (
     <>
       <SEO title="Dashboard | TrueRepp" noindex />
-      <div
-        className="flex h-screen w-full overflow-hidden bg-fixed bg-cover bg-center bg-no-repeat text-slate-950"
-      style={{
-        backgroundImage: `linear-gradient(rgba(248, 250, 252, 0.42), rgba(248, 250, 252, 0.56)), url(${dashboardBg})`,
-      }}
-    >
+      <div className="flex h-screen w-full overflow-hidden bg-[#f4f4f5] font-body text-black">
       {/* Mobile backdrop for slider navigation */}
       {mobileNavOpen && (
         <div
           onClick={() => setMobileNavOpen(false)}
-          className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-xs transition-opacity lg:hidden"
+          className="fixed inset-0 z-40 bg-black/50 transition-opacity lg:hidden"
           aria-hidden="true"
         />
       )}
 
-      {/* Slider / Sidebar Navigation */}
+      {/* Slider / Sidebar Navigation - Neo-Brutalist Charcoal */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex h-full flex-col border-r-2 border-black bg-white shadow-xl backdrop-blur-xl transition-all duration-300 ease-in-out lg:static lg:shadow-none shrink-0 overflow-x-hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex h-full flex-col border-r-2 border-black bg-[#171e19] text-white transition-all duration-300 ease-in-out lg:static shrink-0 overflow-x-hidden ${
           mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         } ${sidebarCollapsed ? "lg:w-16" : "w-64"}`}
       >
-        {/* Sidebar Brand Header - Clean Homepage Style */}
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-4">
+        {/* Sidebar Brand Header */}
+        <div className="flex h-16 shrink-0 items-center justify-between border-b-2 border-black px-4">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <BookmarkIcon className="h-6 w-6 shrink-0 text-teal-600" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-[#ffe17c] bg-black">
+              <BookmarkIcon className="h-4 w-4 shrink-0 text-[#ffe17c]" />
+            </div>
             {!sidebarCollapsed && (
-              <span className="truncate text-lg font-bold tracking-tight text-slate-900">
-                True Repp
+              <span className="truncate font-display text-xl font-extrabold tracking-tight text-white">
+                TrueRepp
               </span>
             )}
           </div>
@@ -876,7 +865,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setMobileNavOpen(false)}
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 lg:hidden"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-white/70 hover:bg-[#272727] hover:text-white lg:hidden"
               aria-label="Close navigation"
             >
               <X className="h-4 w-4" />
@@ -885,7 +874,7 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => setSidebarCollapsed((prev) => !prev)}
-              className="hidden h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors lg:flex"
+              className="hidden h-8 w-8 items-center justify-center rounded-lg text-white/70 hover:bg-[#272727] hover:text-[#ffe17c] transition-colors lg:flex"
               title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
               {sidebarCollapsed ? (
@@ -908,21 +897,21 @@ export default function Dashboard() {
                   el?.scrollIntoView({ behavior: "smooth" });
                 }, 100);
               }}
-              className="group rounded-xl border border-slate-200/90 bg-slate-50/70 px-3 py-2.5 hover:bg-white hover:border-teal-300 hover:shadow-xs cursor-pointer transition-all active:scale-[0.99]"
+              className="group rounded-xl border-2 border-black bg-[#272727] px-3 py-2.5 hover:border-[#ffe17c] cursor-pointer transition-all"
               title="Click to manage subscription and review platforms"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-slate-600">
-                    Current Plan: <span className="font-bold text-teal-700 capitalize">{selectedPlan || "Starter"}</span>
+                  <p className="text-xs font-bold text-[#b7c6c2]">
+                    Plan: <span className="font-extrabold text-[#ffe17c] capitalize">{selectedPlan || "Starter"}</span>
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="flex items-center gap-1 text-[10px] font-medium text-emerald-600">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="flex items-center gap-1 text-[10px] font-bold text-[#28c840]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#28c840] animate-pulse" />
                     Active
                   </span>
-                  <ChevronRight className="h-3.5 w-3.5 text-slate-300 group-hover:text-teal-600 transition-colors" />
+                  <ChevronRight className="h-3.5 w-3.5 text-[#b7c6c2] group-hover:text-[#ffe17c] transition-colors" />
                 </div>
               </div>
             </div>
@@ -937,10 +926,10 @@ export default function Dashboard() {
                   el?.scrollIntoView({ behavior: "smooth" });
                 }, 100);
               }}
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-700 border border-teal-200 cursor-pointer hover:scale-105 transition-transform"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#ffe17c] bg-[#272727] cursor-pointer hover:scale-105 transition-transform"
               title={`Current Plan: ${selectedPlan} (Active) - Click to manage`}
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="h-2 w-2 rounded-full bg-[#28c840]" />
             </div>
           </div>
         )}
@@ -948,11 +937,11 @@ export default function Dashboard() {
         {/* Navigation Items (Scrollable Middle) */}
         <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
           {!sidebarCollapsed && (
-            <p className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <p className="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-wider text-[#b7c6c2]/70">
               Navigation
             </p>
           )}
-          <nav className="space-y-1">
+          <nav className="space-y-1.5">
             {[
               { id: "dashboard" as DashboardTab, label: "Dashboard", icon: LayoutDashboard },
               { id: "analytics" as DashboardTab, label: "Analytics", icon: BarChart3 },
@@ -969,39 +958,39 @@ export default function Dashboard() {
                     handleTabChange(tab.id);
                     setMobileNavOpen(false);
                   }}
-                  className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold transition-all duration-150 ${
+                  className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-bold transition-all duration-150 ${
                     sidebarCollapsed ? "justify-center px-0 h-10 w-10 mx-auto" : "h-10"
                   } ${
                     isActive
-                      ? "bg-teal-600 text-white shadow-xs"
-                      : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
+                      ? "border-2 border-black bg-[#ffe17c] text-black"
+                      : "text-[#b7c6c2] hover:bg-[#272727] hover:text-white"
                   }`}
                   title={sidebarCollapsed ? tab.label : undefined}
                 >
                   <Icon
                     className={`h-4.5 w-4.5 shrink-0 transition-colors ${
-                      isActive ? "text-white" : "text-slate-400 group-hover:text-slate-700"
+                      isActive ? "text-black" : "text-[#b7c6c2] group-hover:text-[#ffe17c]"
                     }`}
                   />
-                  {!sidebarCollapsed && <span className="text-sm font-medium">{tab.label}</span>}
+                  {!sidebarCollapsed && <span className="text-sm font-bold">{tab.label}</span>}
                 </button>
               );
             })}
           </nav>
         </div>
 
-        {/* User Profile & Logout - Integrated Clean Row with Person Icon */}
-        <div className="border-t border-slate-100 p-2 sm:p-3 shrink-0 bg-white">
+        {/* User Profile & Logout */}
+        <div className="border-t-2 border-black bg-[#171e19] p-2 sm:p-3 shrink-0">
           <div
             className={`flex items-center rounded-xl transition-colors ${
               sidebarCollapsed
                 ? "flex-col items-center gap-2 p-1"
-                : "flex-row items-center gap-2.5 p-1.5 hover:bg-slate-50"
+                : "flex-row items-center gap-2.5 p-1.5 hover:bg-[#272727]"
             }`}
           >
             {/* Circular profile person icon */}
             <div
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 border border-slate-200/80 shadow-2xs cursor-pointer hover:bg-slate-200 transition-colors"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-black bg-[#ffe17c] text-black cursor-pointer hover:opacity-90 transition-opacity"
               title={
                 sidebarCollapsed
                   ? `${profileFirstName ? `${profileFirstName} ${profileLastName}` : user?.email || "Profile"}`
@@ -1009,17 +998,17 @@ export default function Dashboard() {
               }
               onClick={() => handleTabChange("profile")}
             >
-              <User className="h-4.5 w-4.5 text-slate-600" />
+              <User className="h-4.5 w-4.5 text-black" />
             </div>
 
             {!sidebarCollapsed && (
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-bold text-slate-900 leading-tight">
+                <p className="truncate text-xs font-extrabold text-white leading-tight">
                   {profileFirstName
                     ? `${profileFirstName} ${profileLastName}`
                     : user?.email?.split("@")[0]}
                 </p>
-                <p className="truncate text-[11px] text-slate-400 mt-0.5 font-medium">
+                <p className="truncate text-[11px] text-[#b7c6c2] mt-0.5 font-medium">
                   {user?.email}
                 </p>
               </div>
@@ -1031,7 +1020,7 @@ export default function Dashboard() {
                 signOut();
                 navigate("/auth");
               }}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#b7c6c2] hover:bg-[#ffe17c] hover:text-black transition-colors"
               title="Logout"
             >
               <LogOut className="h-4 w-4" />
@@ -1042,19 +1031,19 @@ export default function Dashboard() {
 
       {/* Main Content Area - Full height with independent vertical scroll */}
       <div className="flex min-w-0 flex-1 flex-col h-screen overflow-y-auto overflow-x-hidden">
-        {/* Sleek Content Topbar */}
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b-2 border-black bg-white/85 px-3 sm:px-4 lg:px-6 backdrop-blur-md">
+        {/* Neo-Brutalist Content Topbar */}
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b-2 border-black bg-[#ffe17c] px-3 sm:px-4 lg:px-6">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-2xs transition hover:bg-slate-50 lg:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-black bg-white text-black neo-shadow-sm lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-4.5 w-4.5" />
             </button>
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-sm sm:text-base font-bold capitalize text-slate-900 tracking-tight truncate">
+              <span className="font-display text-lg sm:text-xl font-extrabold capitalize text-black tracking-tight truncate">
                 {activeTab === "configuration" ? "Settings" : activeTab}
               </span>
             </div>
