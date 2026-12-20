@@ -29,19 +29,19 @@ const signupPlans: Array<{
     id: "starter",
     name: "Starter",
     price: "$25/month",
-    description: "Perfect for small businesses getting started.",
+    description: "Up to 3 team seats, QR routing & private feedback shield.",
   },
   {
     id: "professional",
     name: "Professional",
     price: "$40/month",
-    description: "Best for growing teams with advanced needs.",
+    description: "Up to 10 team seats, full analytics & priority support.",
   },
   {
     id: "enterprise",
     name: "Enterprise",
     price: "$90/month",
-    description: "Custom package for larger organizations.",
+    description: "Up to 50 team seats, multi-platform routing & dedicated onboarding.",
   },
 ];
 

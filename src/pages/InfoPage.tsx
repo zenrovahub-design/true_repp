@@ -98,12 +98,12 @@ const pageContentMap: Record<PageKey, PageContent> = {
   pricing: {
     title: "Pricing",
     subtitle:
-      "Simple plans built for startups, growing teams, and enterprise operations.",
+      "Simple plans built around your team size, with smart QR routing and private complaint interception included on every tier.",
     points: [
-      "Starter: great for small businesses getting started with feedback loops.",
-      "Professional: unlimited requests, advanced insights, and priority support.",
-      "Enterprise: custom integrations, API support, and account management.",
-      "All plans include transparent billing and easy upgrades as you scale.",
+      "Starter ($25/mo): up to 3 team member seats, smart QR code, 4–5★ Google routing, and 1–3★ private feedback shield.",
+      "Professional ($40/mo): up to 10 team member seats, full rating analytics, monthly trend charts, and priority support.",
+      "Enterprise ($90/mo): up to 50 team member seats, multi-platform review routing, and dedicated onboarding support.",
+      "All plans include transparent monthly billing with no contracts or hidden fees.",
     ],
   },
   "success-stories": {
