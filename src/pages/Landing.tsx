@@ -333,54 +333,57 @@ export default function Landing() {
             </button>
           </div>
 
-          {/* Mobile Drawer */}
+          {/* Full-Screen Mobile Navigation Overlay */}
           {isMobileNavOpen && (
-            <div className="border-b-2 border-black bg-[#ffe17c] px-4 py-4 md:hidden">
-              <div className="grid grid-cols-2 gap-2.5 pb-3">
-                <a
-                  href="#features"
-                  onClick={() => setIsMobileNavOpen(false)}
-                  className="rounded-xl border-2 border-black bg-white px-3 py-2 text-sm font-bold text-black"
-                >
-                  Features
-                </a>
-                <a
-                  href="#how-it-works"
-                  onClick={() => setIsMobileNavOpen(false)}
-                  className="rounded-xl border-2 border-black bg-white px-3 py-2 text-sm font-bold text-black"
-                >
-                  How It Works
-                </a>
-                <a
-                  href="#industries"
-                  onClick={() => setIsMobileNavOpen(false)}
-                  className="rounded-xl border-2 border-black bg-white px-3 py-2 text-sm font-bold text-black"
-                >
-                  Industries
-                </a>
-                <a
-                  href="#pricing"
-                  onClick={() => setIsMobileNavOpen(false)}
-                  className="rounded-xl border-2 border-black bg-white px-3 py-2 text-sm font-bold text-black"
-                >
-                  Pricing
-                </a>
+            <div className="fixed inset-x-0 top-20 bottom-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#171e19] px-5 py-7 text-white md:hidden">
+              <div className="space-y-3">
+                <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[#b7c6c2]">
+                  Navigation
+                </p>
+                {[
+                  { num: "01", label: "Features", href: "#features" },
+                  { num: "02", label: "How It Works", href: "#how-it-works" },
+                  { num: "03", label: "Industries", href: "#industries" },
+                  { num: "04", label: "Pricing", href: "#pricing" },
+                ].map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className="flex items-center justify-between rounded-2xl border-2 border-black bg-[#272727] px-5 py-4 transition-colors active:bg-[#ffe17c] active:text-black"
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-black bg-[#ffe17c] font-display text-xs font-extrabold text-black">
+                        {item.num}
+                      </span>
+                      <span className="font-display text-2xl font-extrabold tracking-tight">
+                        {item.label}
+                      </span>
+                    </div>
+                    <ArrowRight className="h-5 w-5 text-[#ffe17c]" />
+                  </a>
+                ))}
               </div>
-              <div className="flex items-center gap-3">
-                <Link
-                  to="/auth"
-                  onClick={() => setIsMobileNavOpen(false)}
-                  className="neo-push-btn-sm flex-1 bg-white py-2.5 text-center text-sm font-bold text-black"
-                >
-                  Log In
-                </Link>
+
+              <div className="mt-8 space-y-3 border-t-2 border-[#272727] pt-6">
                 <Link
                   to="/auth?mode=signup"
                   onClick={() => setIsMobileNavOpen(false)}
-                  className="neo-push-btn-sm flex-1 bg-black py-2.5 text-center text-sm font-bold text-white"
+                  className="neo-push-btn flex w-full items-center justify-center gap-2 bg-[#ffe17c] py-4 text-base font-extrabold text-black"
                 >
                   Start Free Trial
+                  <ArrowRight className="h-5 w-5" />
                 </Link>
+                <Link
+                  to="/auth"
+                  onClick={() => setIsMobileNavOpen(false)}
+                  className="neo-push-btn-sm block w-full bg-white py-3.5 text-center text-sm font-bold text-black"
+                >
+                  Log In to Dashboard
+                </Link>
+                <p className="pt-2 text-center text-xs font-medium text-[#b7c6c2]">
+                  90s setup • No app downloads • Cancel anytime
+                </p>
               </div>
             </div>
           )}
