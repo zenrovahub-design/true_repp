@@ -1249,7 +1249,7 @@ export default function Dashboard() {
                       <p className="text-sm font-bold text-slate-900">
                         {showBusinessQr ? "Business QR" : "Business Info"}
                       </p>
-                      {showBusinessQr && reviewUrl && (
+                      {reviewUrl && (
                         <a
                           href={reviewUrl}
                           target="_blank"
