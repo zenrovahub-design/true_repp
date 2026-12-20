@@ -1249,6 +1249,18 @@ export default function Dashboard() {
                       <p className="text-sm font-bold text-slate-900">
                         {showBusinessQr ? "Business QR" : "Business Info"}
                       </p>
+                      {showBusinessQr && reviewUrl && (
+                        <a
+                          href={reviewUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="neo-push-btn-sm inline-flex items-center gap-1.5 bg-[#ffe17c] px-2.5 py-1 text-xs font-bold text-black"
+                          title="Open customer review page"
+                        >
+                          <Eye className="h-3.5 w-3.5" />
+                          View
+                        </a>
+                      )}
                     </div>
 
                     {!showBusinessQr ? (
