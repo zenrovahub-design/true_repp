@@ -228,6 +228,29 @@ export default function ReviewPage() {
     toast.success("Opening review platform. Thank you for your support!");
   };
 
+  useEffect(() => {
+    if (step !== "positive" || submitted || reviewLinks.length === 0) {
+      return;
+    }
+
+    const targetUrl =
+      selectedReviewUrls.length > 0
+        ? selectedReviewUrls[0]
+        : reviewLinks[0]?.url;
+
+    if (!targetUrl) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      window.location.href = targetUrl;
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [step, submitted, reviewLinks, selectedReviewUrls]);
+
   const submitFeedback = async () => {
     if (!message.trim()) {
       toast.error("Please enter a few words about your experience.");
@@ -446,7 +469,9 @@ export default function ReviewPage() {
                 </Button>
 
                 <p className="text-center text-[11px] text-[#888888]">
-                  Tap to open Google directly and share your 5-star experience.
+                  {reviewLinks.length > 0
+                    ? "Redirecting you to Google automatically in 2.5 seconds, or tap above now."
+                    : "Tap to open Google directly and share your 5-star experience."}
                 </p>
               </div>
             </div>

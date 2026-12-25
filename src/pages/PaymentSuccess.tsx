@@ -11,7 +11,6 @@ import {
   Check,
 } from "lucide-react";
 import SEO from "@/components/SEO";
-import { supabase } from "@/integrations/supabase/client";
 
 export default function PaymentSuccess() {
   const [searchParams] = useSearchParams();
@@ -31,41 +30,6 @@ export default function PaymentSuccess() {
       setPlanName("Starter Plan");
       setPrice("$10");
     }
-
-    const normalizedPlan =
-      p === "professional" || p === "enterprise" ? p : "starter";
-    const startDate = new Date();
-    const endDate = new Date(startDate.getTime() + 30 * 24 * 60 * 60 * 1000);
-    const startIso = startDate.toISOString();
-    const endIso = endDate.toISOString();
-
-    const syncPlanToDatabase = async () => {
-      await supabase.auth.updateUser({
-        data: {
-          selectedPlan: normalizedPlan,
-          planStartDate: startIso,
-          planEndDate: endIso,
-        },
-      });
-
-      const {
-        data: { user: currentUser },
-      } = await supabase.auth.getUser();
-
-      if (currentUser?.id) {
-        await supabase
-          .from("businesses")
-          .update({
-            selected_plan: normalizedPlan,
-            plan_start_date: startIso,
-            plan_end_date: endIso,
-            subscription_active: true,
-          })
-          .eq("user_id", currentUser.id);
-      }
-    };
-
-    void syncPlanToDatabase();
   }, [planParam]);
 
   return (
