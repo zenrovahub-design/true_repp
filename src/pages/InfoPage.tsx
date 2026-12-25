@@ -265,7 +265,7 @@ export default function InfoPage({ pageKey }: InfoPageProps) {
               to="/auth?mode=signup"
               className="neo-push-btn-sm bg-[#ffe17c] px-5 py-3 text-sm font-bold text-black"
             >
-              Start Free Trial
+              Get Started
             </Link>
           </div>
         </main>

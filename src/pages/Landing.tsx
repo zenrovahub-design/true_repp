@@ -321,7 +321,7 @@ export default function Landing() {
                 to="/auth?mode=signup"
                 className="neo-push-btn-sm bg-black px-5 py-2.5 text-sm font-bold text-white"
               >
-                Start Free Trial
+                Get Started
               </Link>
             </div>
 
@@ -379,7 +379,7 @@ export default function Landing() {
                   onClick={() => setIsMobileNavOpen(false)}
                   className="neo-push-btn flex w-full items-center justify-center gap-2 bg-[#ffe17c] py-4 text-base font-extrabold text-black"
                 >
-                  Start Free Trial
+                  Get Started
                   <ArrowRight className="h-5 w-5" />
                 </Link>
                 <Link
@@ -1014,7 +1014,7 @@ export default function Landing() {
                 to="/auth?mode=signup"
                 className="neo-push-btn inline-flex items-center gap-2.5 bg-black px-9 py-4 text-base font-bold text-white"
               >
-                Create Your Free TrueRepp Account
+                Get Started With TrueRepp
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </div>
