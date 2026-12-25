@@ -29,19 +29,19 @@ const signupPlans: Array<{
     id: "starter",
     name: "Starter",
     price: "$10/month",
-    description: "1 shop, 1 QR code for 1 platform & private feedback shield.",
+    description: "Popular for 1 single shop, 1 QR code & 1 review platform.",
   },
   {
     id: "professional",
     name: "Professional",
     price: "$50/month",
-    description: "Up to 10 shops & 10 QR management, analytics & admin seats.",
+    description: "Manage up to 10 businesses & 10 QR codes from 1 dashboard.",
   },
   {
     id: "enterprise",
     name: "Enterprise",
     price: "$90/month",
-    description: "Up to 50 shops & seats, multi-platform routing & dedicated support.",
+    description: "Up to 50+ businesses, multi-platform routing & dedicated support.",
   },
 ];
 

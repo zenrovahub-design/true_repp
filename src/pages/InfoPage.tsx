@@ -100,9 +100,9 @@ const pageContentMap: Record<PageKey, PageContent> = {
     subtitle:
       "Simple plans built around your team size, with smart QR routing and private complaint interception included on every tier.",
     points: [
-      "Starter ($10/mo): 1 shop, 1 smart QR code for 1 platform, 4–5★ Google routing, and private complaint recovery.",
-      "Professional ($50/mo): up to 10 shops & 10 QR management, up to 10 team/admin seats, full rating analytics, and priority support.",
-      "Enterprise ($90/mo): up to 50 shops & 50 team seats, multi-platform review routing, and dedicated onboarding support.",
+      "Starter ($10/mo — Most Popular): 1 single shop, 1 smart QR code for 1 review platform, 4–5★ Google routing, and private complaint recovery.",
+      "Professional ($50/mo): manage up to 10 businesses & 10 QR codes from a single management console, with full rating analytics and priority support.",
+      "Enterprise ($90/mo): up to 50+ businesses & 50 seats, multi-platform review routing, and dedicated onboarding support.",
       "All plans include transparent monthly billing with no contracts or hidden fees.",
     ],
   },
