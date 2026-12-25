@@ -470,7 +470,7 @@ export default function ReviewPage() {
 
                 <p className="text-center text-[11px] text-[#888888]">
                   {reviewLinks.length > 0
-                    ? "Redirecting you to Google automatically in 2.5 seconds, or tap above now."
+                    ? "Redirecting you to Google automatically, or tap above now."
                     : "Tap to open Google directly and share your 5-star experience."}
                 </p>
               </div>
