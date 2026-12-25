@@ -36,13 +36,36 @@ export default function PaymentSuccess() {
       p === "professional" || p === "enterprise" ? p : "starter";
     const startDate = new Date();
     const endDate = new Date(startDate.getTime() + 30 * 24 * 60 * 60 * 1000);
-    void supabase.auth.updateUser({
-      data: {
-        selectedPlan: normalizedPlan,
-        planStartDate: startDate.toISOString(),
-        planEndDate: endDate.toISOString(),
-      },
-    });
+    const startIso = startDate.toISOString();
+    const endIso = endDate.toISOString();
+
+    const syncPlanToDatabase = async () => {
+      await supabase.auth.updateUser({
+        data: {
+          selectedPlan: normalizedPlan,
+          planStartDate: startIso,
+          planEndDate: endIso,
+        },
+      });
+
+      const {
+        data: { user: currentUser },
+      } = await supabase.auth.getUser();
+
+      if (currentUser?.id) {
+        await supabase
+          .from("businesses")
+          .update({
+            selected_plan: normalizedPlan,
+            plan_start_date: startIso,
+            plan_end_date: endIso,
+            subscription_active: true,
+          })
+          .eq("user_id", currentUser.id);
+      }
+    };
+
+    void syncPlanToDatabase();
   }, [planParam]);
 
   return (

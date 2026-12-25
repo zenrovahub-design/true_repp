@@ -19,6 +19,9 @@ export type Database = {
           created_at: string
           id: string
           name: string
+          plan_end_date: string | null
+          plan_start_date: string | null
+          selected_plan: string
           subscription_active: boolean
           user_id: string
         }
@@ -26,6 +29,9 @@ export type Database = {
           created_at?: string
           id?: string
           name?: string
+          plan_end_date?: string | null
+          plan_start_date?: string | null
+          selected_plan?: string
           subscription_active?: boolean
           user_id: string
         }
@@ -33,6 +39,9 @@ export type Database = {
           created_at?: string
           id?: string
           name?: string
+          plan_end_date?: string | null
+          plan_start_date?: string | null
+          selected_plan?: string
           subscription_active?: boolean
           user_id?: string
         }

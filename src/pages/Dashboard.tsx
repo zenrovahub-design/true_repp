@@ -87,6 +87,9 @@ type Business = {
   name: string;
   user_id: string;
   subscription_active: boolean;
+  selected_plan?: string | null;
+  plan_start_date?: string | null;
+  plan_end_date?: string | null;
 };
 
 type Feedback = {
@@ -334,7 +337,9 @@ export default function Dashboard() {
   const reviewUrl = business
     ? `${window.location.origin}/review/${business.id}`
     : "";
-  const selectedPlan = String(user?.user_metadata?.selectedPlan || "starter");
+  const selectedPlan = String(
+    business?.selected_plan || user?.user_metadata?.selectedPlan || "starter",
+  );
   const teamMemberLimit =
     selectedPlan === "enterprise"
       ? 50
@@ -342,13 +347,16 @@ export default function Dashboard() {
         ? 10
         : 1;
   const planStartIso = String(
-    user?.user_metadata?.planStartDate ||
+    business?.plan_start_date ||
+      user?.user_metadata?.planStartDate ||
       user?.created_at ||
       new Date().toISOString(),
   );
   const planStartObj = new Date(planStartIso);
-  const planEndObj = user?.user_metadata?.planEndDate
-    ? new Date(String(user.user_metadata.planEndDate))
+  const rawPlanEndIso =
+    business?.plan_end_date || user?.user_metadata?.planEndDate;
+  const planEndObj = rawPlanEndIso
+    ? new Date(String(rawPlanEndIso))
     : new Date(planStartObj.getTime() + 30 * 24 * 60 * 60 * 1000);
   const formatPlanDate = (date: Date) =>
     date.toLocaleDateString("en-US", {
