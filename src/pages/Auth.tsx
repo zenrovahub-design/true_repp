@@ -28,20 +28,20 @@ const signupPlans: Array<{
   {
     id: "starter",
     name: "Starter",
-    price: "$25/month",
-    description: "Up to 3 team seats, QR routing & private feedback shield.",
+    price: "$10/month",
+    description: "1 shop, 1 QR code for 1 platform & private feedback shield.",
   },
   {
     id: "professional",
     name: "Professional",
     price: "$40/month",
-    description: "Up to 10 team seats, full analytics & priority support.",
+    description: "Up to 10 shops & 10 QR management, analytics & admin seats.",
   },
   {
     id: "enterprise",
     name: "Enterprise",
     price: "$90/month",
-    description: "Up to 50 team seats, multi-platform routing & dedicated onboarding.",
+    description: "Up to 50 shops & seats, multi-platform routing & dedicated support.",
   },
 ];
 
@@ -313,7 +313,7 @@ export default function Auth() {
                   : isLogin
                     ? "Sign In"
                     : selectedPlan
-                      ? `Create Account & Proceed to Payment (${signupPlans.find((p) => p.id === selectedPlan)?.price || "$25/month"})`
+                      ? `Create Account & Proceed to Payment (${signupPlans.find((p) => p.id === selectedPlan)?.price || "$10/month"})`
                       : "Select Plan & Sign Up"}
               </Button>
 

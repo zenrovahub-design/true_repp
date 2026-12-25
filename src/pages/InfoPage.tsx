@@ -36,7 +36,7 @@ const pageMetadataMap: Record<
   pricing: {
     title: "TrueRepp Pricing – Simple Plans for Google Review Growth",
     description:
-      "Transparent pricing for growing businesses. Smart QR review routing, private complaint recovery, and Google Online Profile boost starting at $25/mo.",
+      "Transparent pricing for growing businesses. Smart QR review routing, private complaint recovery, and Google Online Profile boost starting at $10/mo.",
     canonical: "https://truerepp.com/pricing",
   },
   "success-stories": {
@@ -100,9 +100,9 @@ const pageContentMap: Record<PageKey, PageContent> = {
     subtitle:
       "Simple plans built around your team size, with smart QR routing and private complaint interception included on every tier.",
     points: [
-      "Starter ($25/mo): up to 3 team member seats, smart QR code, 4–5★ Google routing, and 1–3★ private feedback shield.",
-      "Professional ($40/mo): up to 10 team member seats, full rating analytics, monthly trend charts, and priority support.",
-      "Enterprise ($90/mo): up to 50 team member seats, multi-platform review routing, and dedicated onboarding support.",
+      "Starter ($10/mo): 1 shop, 1 smart QR code for 1 platform, 4–5★ Google routing, and private complaint recovery.",
+      "Professional ($40/mo): up to 10 shops & 10 QR management, up to 10 team/admin seats, full rating analytics, and priority support.",
+      "Enterprise ($90/mo): up to 50 shops & 50 team seats, multi-platform review routing, and dedicated onboarding support.",
       "All plans include transparent monthly billing with no contracts or hidden fees.",
     ],
   },

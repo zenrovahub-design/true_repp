@@ -16,7 +16,7 @@ export default function PaymentSuccess() {
   const [searchParams] = useSearchParams();
   const planParam = searchParams.get("plan") || "starter";
   const [planName, setPlanName] = useState("Starter Plan");
-  const [price, setPrice] = useState("$25");
+  const [price, setPrice] = useState("$10");
 
   useEffect(() => {
     const p = planParam.toLowerCase();
@@ -28,7 +28,7 @@ export default function PaymentSuccess() {
       setPrice("$90");
     } else {
       setPlanName("Starter Plan");
-      setPrice("$25");
+      setPrice("$10");
     }
   }, [planParam]);
 
