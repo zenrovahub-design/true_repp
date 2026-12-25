@@ -3,6 +3,16 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +26,7 @@ import {
   LogOut,
   Settings,
   Shield,
+  Trash2,
   Users,
 } from "lucide-react";
 import type { Tables } from "@/integrations/supabase/types";
@@ -45,6 +56,7 @@ export default function Admin() {
   const [adminEmail, setAdminEmail] = useState(user?.email ?? "");
   const [adminPassword, setAdminPassword] = useState("");
   const [savingStatusId, setSavingStatusId] = useState<string | null>(null);
+  const [pendingDeleteClient, setPendingDeleteClient] = useState<ClientRow | null>(null);
   const [activeTab, setActiveTab] = useState<
     "overview" | "clients" | "settings"
   >("overview");
@@ -170,33 +182,32 @@ export default function Admin() {
         ? "Enable or disable client access and monitor account health."
         : "Update admin login credentials for this secure portal.";
 
-  const toggleClientStatus = async (
-    businessId: string,
-    nextStatus: boolean,
-  ) => {
-    setSavingStatusId(businessId);
+  const deleteClientAccount = async (client: ClientRow) => {
+    const targetUserId = client.profile.id;
+    setSavingStatusId(targetUserId);
 
-    const { error } = await supabase
-      .from("businesses")
-      .update({ subscription_active: nextStatus })
-      .eq("id", businessId);
+    const { data, error } = await supabase.functions.invoke("admin-delete-user", {
+      body: { userId: targetUserId },
+    });
 
-    if (error) {
-      toast.error(error.message);
+    if (error || data?.error) {
+      toast.error(data?.error || error?.message || "Failed to delete account.");
       setSavingStatusId(null);
       return;
     }
 
-    setBusinesses((prev) =>
-      prev.map((item) =>
-        item.id === businessId
-          ? { ...item, subscription_active: nextStatus }
-          : item,
-      ),
-    );
+    const deletedBusinessId = client.business?.id;
+    setProfiles((prev) => prev.filter((item) => item.id !== targetUserId));
+    if (deletedBusinessId) {
+      setBusinesses((prev) => prev.filter((item) => item.id !== deletedBusinessId));
+      setFeedbacks((prev) =>
+        prev.filter((item) => item.business_id !== deletedBusinessId),
+      );
+    }
 
-    toast.success(nextStatus ? "Account enabled." : "Account disabled.");
+    toast.success(`Permanently deleted ${client.profile.email} from Supabase.`);
     setSavingStatusId(null);
+    setPendingDeleteClient(null);
   };
 
   const handleUpdateAdminCredentials = async (e: FormEvent) => {
@@ -509,25 +520,17 @@ export default function Admin() {
                           </p>
                         </div>
 
-                        {business ? (
-                          <Button
-                            variant={enabled ? "destructive" : "default"}
-                            onClick={() =>
-                              void toggleClientStatus(business.id, !enabled)
-                            }
-                            disabled={savingStatusId === business.id}
-                          >
-                            {savingStatusId === business.id
-                              ? "Saving..."
-                              : enabled
-                                ? "Disable Account"
-                                : "Enable Account"}
-                          </Button>
-                        ) : (
-                          <p className="text-xs text-muted-foreground">
-                            No account status available
-                          </p>
-                        )}
+                        <Button
+                          variant="destructive"
+                          onClick={() => setPendingDeleteClient(client)}
+                          disabled={savingStatusId === client.profile.id}
+                          className="shrink-0 gap-1.5 font-bold"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                          {savingStatusId === client.profile.id
+                            ? "Deleting..."
+                            : "Delete Account"}
+                        </Button>
                       </div>
                     );
                   })}
@@ -636,6 +639,51 @@ export default function Admin() {
         </div>
       </main>
     </div>
+
+      <AlertDialog
+        open={Boolean(pendingDeleteClient)}
+        onOpenChange={(open) => {
+          if (!open && !savingStatusId) {
+            setPendingDeleteClient(null);
+          }
+        }}
+      >
+        <AlertDialogContent className="rounded-2xl border-2 border-black bg-white neo-shadow-xl">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display text-xl font-extrabold text-black">
+              Delete Client Account Permanently?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-sm font-medium text-black/75">
+              This will permanently remove{" "}
+              <span className="font-bold text-black">
+                {pendingDeleteClient?.profile.email}
+              </span>{" "}
+              from Supabase Auth, along with their business, QR links, team
+              members, and feedback. This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              disabled={Boolean(savingStatusId)}
+              className="rounded-xl border-2 border-black font-bold"
+            >
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              disabled={!pendingDeleteClient || Boolean(savingStatusId)}
+              onClick={(e) => {
+                e.preventDefault();
+                if (pendingDeleteClient) {
+                  void deleteClientAccount(pendingDeleteClient);
+                }
+              }}
+              className="rounded-xl border-2 border-black bg-red-600 font-bold text-white hover:bg-red-700"
+            >
+              {savingStatusId ? "Deleting..." : "Yes, Delete Permanently"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }
