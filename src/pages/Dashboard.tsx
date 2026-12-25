@@ -79,6 +79,7 @@ import {
 } from "recharts";
 import dashboardBg from "@/assets/bg.png";
 import { GoogleLogo } from "@/components/GoogleLogo";
+import { getDodoCheckoutUrl } from "@/config/dodoPayments";
 import SEO from "@/components/SEO";
 
 type Business = {
@@ -339,7 +340,7 @@ export default function Dashboard() {
       ? 50
       : selectedPlan === "professional"
         ? 10
-        : 3;
+        : 1;
   const monthlyGoalStorageKey = business
     ? `True Repp_monthly_goal_${business.id}`
     : user
@@ -894,7 +895,7 @@ export default function Dashboard() {
               onClick={() => {
                 handleTabChange("configuration");
                 setTimeout(() => {
-                  const el = document.getElementById("review-platforms-card");
+                  const el = document.getElementById("upgrade-plan-card");
                   el?.scrollIntoView({ behavior: "smooth" });
                 }, 100);
               }}
@@ -923,7 +924,7 @@ export default function Dashboard() {
               onClick={() => {
                 handleTabChange("configuration");
                 setTimeout(() => {
-                  const el = document.getElementById("review-platforms-card");
+                  const el = document.getElementById("upgrade-plan-card");
                   el?.scrollIntoView({ behavior: "smooth" });
                 }, 100);
               }}
@@ -2284,6 +2285,149 @@ export default function Dashboard() {
                     Use the dedicated Team Members module for all add, edit, and
                     remove actions. Limits are enforced based on your current
                     subscription plan.
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Subscription & Upgrade Plan Card */}
+              <Card id="upgrade-plan-card" className="glass-card glass-card-hover scroll-mt-20">
+                <CardHeader>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <CardTitle className="font-display text-2xl font-extrabold text-black">
+                        Subscription &amp; Upgrade Plan
+                      </CardTitle>
+                      <CardDescription className="font-medium text-black/70">
+                        Upgrade your plan anytime to unlock more shops, QR codes, and team seats.
+                      </CardDescription>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 self-start rounded-full border-2 border-black bg-[#ffe17c] px-3.5 py-1 text-xs font-bold uppercase text-black sm:self-auto">
+                      Current: {selectedPlan}
+                    </span>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid gap-4 md:grid-cols-3">
+                    {[
+                      {
+                        id: "starter",
+                        name: "Starter",
+                        price: "$10",
+                        highlight: false,
+                        features: [
+                          "1 shop & 1 team member seat",
+                          "1 smart QR code for 1 platform",
+                          "Private complaint recovery",
+                        ],
+                      },
+                      {
+                        id: "professional",
+                        name: "Professional",
+                        price: "$50",
+                        highlight: true,
+                        features: [
+                          "Up to 10 shops & 10 QR management",
+                          "Up to 10 team & admin seats",
+                          "Full rating analytics & priority support",
+                        ],
+                      },
+                      {
+                        id: "enterprise",
+                        name: "Enterprise",
+                        price: "$90",
+                        highlight: false,
+                        features: [
+                          "Up to 50 shops & 50 seats",
+                          "Multi-platform review routing",
+                          "Dedicated onboarding & WhatsApp support",
+                        ],
+                      },
+                    ].map((plan) => {
+                      const isCurrent = selectedPlan.toLowerCase() === plan.id;
+                      const planOrder: Record<string, number> = {
+                        starter: 1,
+                        professional: 2,
+                        enterprise: 3,
+                      };
+                      const isDowngrade =
+                        (planOrder[plan.id] || 0) <
+                        (planOrder[selectedPlan.toLowerCase()] || 1);
+
+                      return (
+                        <div
+                          key={plan.id}
+                          className={`flex flex-col justify-between rounded-2xl border-2 border-black p-5 ${
+                            isCurrent
+                              ? "bg-[#b7c6c2]/45 neo-shadow-sm"
+                              : plan.highlight
+                                ? "bg-[#ffe17c] neo-shadow-sm"
+                                : "bg-white"
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2">
+                              <h3 className="font-display text-xl font-extrabold text-black">
+                                {plan.name}
+                              </h3>
+                              {isCurrent ? (
+                                <span className="rounded-full border-2 border-black bg-black px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#ffe17c]">
+                                  Active
+                                </span>
+                              ) : plan.highlight ? (
+                                <span className="rounded-full border-2 border-black bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase text-black">
+                                  Popular
+                                </span>
+                              ) : null}
+                            </div>
+
+                            <div className="my-3 flex items-baseline gap-1">
+                              <span className="font-display text-3xl font-extrabold text-black">
+                                {plan.price}
+                              </span>
+                              <span className="text-xs font-bold text-black/65">
+                                /month
+                              </span>
+                            </div>
+
+                            <ul className="mb-5 space-y-2">
+                              {plan.features.map((feat) => (
+                                <li
+                                  key={feat}
+                                  className="flex items-start gap-2 text-xs font-bold text-black/85"
+                                >
+                                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 stroke-[3] text-black" />
+                                  <span>{feat}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          {isCurrent ? (
+                            <Button
+                              disabled
+                              variant="outline"
+                              className="w-full rounded-xl border-2 border-black bg-white/70 text-xs font-bold text-black opacity-75"
+                            >
+                              Current Plan
+                            </Button>
+                          ) : (
+                            <a
+                              href={getDodoCheckoutUrl(
+                                plan.id,
+                                user?.email || undefined,
+                              )}
+                              className="block"
+                            >
+                              <span className="neo-push-btn-sm block w-full bg-black py-2.5 text-center text-xs font-bold text-white">
+                                {isDowngrade
+                                  ? `Switch to ${plan.name}`
+                                  : `Upgrade to ${plan.name}`}
+                              </span>
+                            </a>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </CardContent>
               </Card>

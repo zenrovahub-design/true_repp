@@ -37,7 +37,7 @@ type TeamMember = {
 type PlanId = "starter" | "professional" | "enterprise";
 
 const TEAM_MEMBER_LIMITS: Record<PlanId, number> = {
-  starter: 3,
+  starter: 1,
   professional: 10,
   enterprise: 50,
 };

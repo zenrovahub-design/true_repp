@@ -11,6 +11,7 @@ import {
   Check,
 } from "lucide-react";
 import SEO from "@/components/SEO";
+import { supabase } from "@/integrations/supabase/client";
 
 export default function PaymentSuccess() {
   const [searchParams] = useSearchParams();
@@ -30,6 +31,12 @@ export default function PaymentSuccess() {
       setPlanName("Starter Plan");
       setPrice("$10");
     }
+
+    const normalizedPlan =
+      p === "professional" || p === "enterprise" ? p : "starter";
+    void supabase.auth.updateUser({
+      data: { selectedPlan: normalizedPlan },
+    });
   }, [planParam]);
 
   return (

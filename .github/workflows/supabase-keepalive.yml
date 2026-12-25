@@ -1,0 +1,16 @@
+name: Supabase Free Plan Keep-Alive
+
+on:
+  schedule:
+    # Runs once every day at 09:00 UTC to keep the Supabase Free-tier database active
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase keep-alive Edge Function
+        run: |
+          curl -fsS -X POST "https://rolaenfanyzinpebfgup.supabase.co/functions/v1/keep-alive" \
+            -H "Content-Type: application/json"
