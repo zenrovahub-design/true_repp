@@ -69,6 +69,7 @@ export default function ReviewPage() {
   const [selectedReviewUrls, setSelectedReviewUrls] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [subscriptionPaused, setSubscriptionPaused] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const selectedPlatformName = useMemo(() => {
@@ -85,12 +86,23 @@ export default function ReviewPage() {
     const load = async () => {
       const { data: biz } = await supabase
         .from("businesses")
-        .select("name")
+        .select("name, subscription_active, plan_end_date")
         .eq("id", businessId)
         .maybeSingle();
 
       if (!biz) {
         setNotFound(true);
+        setLoading(false);
+        return;
+      }
+
+      const isExpired = Boolean(
+        biz.plan_end_date && new Date(biz.plan_end_date).getTime() <= Date.now(),
+      );
+
+      if (!biz.subscription_active || isExpired) {
+        setBusinessName(biz.name);
+        setSubscriptionPaused(true);
         setLoading(false);
         return;
       }
@@ -311,6 +323,29 @@ export default function ReviewPage() {
           <p className="mt-2 text-sm text-[#666666] leading-relaxed">
             This review link appears to be invalid or has expired. Please check
             the QR code or link provided.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (subscriptionPaused) {
+    return (
+      <div
+        className="flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat px-4 font-sans"
+        style={{
+          backgroundImage: `linear-gradient(rgba(17, 17, 19, 0.45), rgba(17, 17, 19, 0.55)), url(${reviewBg})`,
+        }}
+      >
+        <div className="w-full max-w-md rounded-3xl border-2 border-black bg-white p-8 text-center shadow-[8px_8px_0px_0px_#000000]">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-black bg-[#ffe17c] text-black">
+            <Globe className="h-6 w-6" />
+          </div>
+          <h2 className="font-display text-2xl font-extrabold text-black tracking-tight">
+            Review Page Paused
+          </h2>
+          <p className="mt-2 text-sm font-medium text-black/75 leading-relaxed">
+            {businessName ? `${businessName}'s` : "This"} review page is currently inactive. Please renew your TrueRepp subscription in the dashboard to reactivate this QR code.
           </p>
         </div>
       </div>

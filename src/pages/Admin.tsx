@@ -445,23 +445,67 @@ export default function Admin() {
                   {paginatedClients.map((client) => {
                     const business = client.business;
                     const enabled = Boolean(business?.subscription_active);
+                    const isExpired = Boolean(
+                      business?.plan_end_date &&
+                        new Date(business.plan_end_date).getTime() <= Date.now(),
+                    );
+                    const isPlanActive = enabled && !isExpired;
+                    const rawPlan = (business?.selected_plan || "starter").toLowerCase();
+                    const planName =
+                      rawPlan === "enterprise"
+                        ? "Enterprise"
+                        : rawPlan === "professional"
+                          ? "Professional"
+                          : "Starter";
+
+                    const badgeClass = !isPlanActive
+                      ? "border-2 border-zinc-400 bg-[#f4f4f5] text-zinc-700"
+                      : rawPlan === "enterprise"
+                        ? "border-2 border-black bg-[#171e19] text-[#ffe17c]"
+                        : rawPlan === "professional"
+                          ? "border-2 border-black bg-[#b7c6c2] text-black"
+                          : "border-2 border-black bg-[#ffe17c] text-black";
 
                     return (
                       <div
                         key={client.profile.id}
-                        className="rounded-lg border border-slate-300/80 bg-white/75 p-3 shadow-sm backdrop-blur-sm flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
+                        className="rounded-xl border-2 border-black bg-white p-3.5 neo-shadow-sm flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
                       >
                         <div className="space-y-1">
-                          <p className="text-sm font-semibold break-all">
-                            {client.profile.email}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-sm font-bold break-all text-black">
+                              {client.profile.email}
+                            </p>
+                            <span
+                              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide ${badgeClass}`}
+                            >
+                              {!business || !enabled
+                                ? "Inactive"
+                                : isExpired
+                                  ? `Expired (${planName})`
+                                  : planName}
+                            </span>
+                          </div>
+                          <p className="text-xs font-medium text-black/70">
                             {business
                               ? business.name
                               : "Business not configured"}
                           </p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-xs font-medium text-black/60">
                             Feedback entries: {client.feedbackCount}
+                            {business?.plan_end_date && (
+                              <span className="ml-2">
+                                • Expires:{" "}
+                                {new Date(business.plan_end_date).toLocaleDateString(
+                                  "en-US",
+                                  {
+                                    day: "2-digit",
+                                    month: "short",
+                                    year: "numeric",
+                                  },
+                                )}
+                              </span>
+                            )}
                           </p>
                         </div>
 

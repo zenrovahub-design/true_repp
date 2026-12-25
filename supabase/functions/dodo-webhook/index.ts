@@ -83,27 +83,29 @@ Deno.serve(async (req) => {
     const event = JSON.parse(rawBody);
     const eventType = String(event?.type || "");
     const data = event?.data || {};
+    const customerEmail = String(data?.customer?.email || "").trim().toLowerCase();
 
-    if (
-      eventType !== "payment.succeeded" &&
-      eventType !== "subscription.active" &&
-      eventType !== "subscription.renewed"
-    ) {
+    const isActivationEvent =
+      eventType === "payment.succeeded" ||
+      eventType === "subscription.active" ||
+      eventType === "subscription.renewed";
+
+    const isDeactivationEvent =
+      eventType === "subscription.cancelled" ||
+      eventType === "subscription.expired" ||
+      eventType === "subscription.failed" ||
+      eventType === "subscription.on_hold";
+
+    if (!isActivationEvent && !isDeactivationEvent) {
       return new Response(JSON.stringify({ ok: true, ignored: eventType }), {
         status: 200,
         headers: { "Content-Type": "application/json" },
       });
     }
 
-    const productId = String(
-      data?.product_id || data?.product_cart?.[0]?.product_id || "",
-    );
-    const customerEmail = String(data?.customer?.email || "").trim().toLowerCase();
-    const plan = PRODUCT_PLAN_MAP[productId];
-
-    if (!plan || !customerEmail) {
+    if (!customerEmail) {
       return new Response(
-        JSON.stringify({ ok: false, error: "Unknown product or missing email" }),
+        JSON.stringify({ ok: false, error: "Missing customer email" }),
         { status: 400, headers: { "Content-Type": "application/json" } },
       );
     }
@@ -120,6 +122,31 @@ Deno.serve(async (req) => {
       return new Response(
         JSON.stringify({ ok: false, error: "User profile not found" }),
         { status: 404, headers: { "Content-Type": "application/json" } },
+      );
+    }
+
+    if (isDeactivationEvent) {
+      // Pause subscription while keeping the user's shops, QR links & feedback saved
+      await supabase
+        .from("businesses")
+        .update({ subscription_active: false })
+        .eq("user_id", profile.id);
+
+      return new Response(
+        JSON.stringify({ ok: true, deactivated: true, userId: profile.id }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    }
+
+    const productId = String(
+      data?.product_id || data?.product_cart?.[0]?.product_id || "",
+    );
+    const plan = PRODUCT_PLAN_MAP[productId];
+
+    if (!plan) {
+      return new Response(
+        JSON.stringify({ ok: false, error: "Unknown product ID" }),
+        { status: 400, headers: { "Content-Type": "application/json" } },
       );
     }
 

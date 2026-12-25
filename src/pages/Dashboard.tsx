@@ -375,6 +375,11 @@ export default function Dashboard() {
     0,
     Math.ceil((planEndObj.getTime() - Date.now()) / (1000 * 60 * 60 * 24)),
   );
+  const isPlanExpired = Boolean(
+    rawPlanEndIso && new Date(String(rawPlanEndIso)).getTime() <= Date.now(),
+  );
+  const isSubscriptionValid =
+    Boolean(business?.subscription_active) && !isPlanExpired;
   const monthlyGoalStorageKey = business
     ? `True Repp_monthly_goal_${business.id}`
     : user
@@ -854,18 +859,70 @@ export default function Dashboard() {
     );
   }
 
-  if (business && !business.subscription_active) {
+  if (business && !isSubscriptionValid) {
     return (
-      <div className="neo-dot-pattern flex min-h-screen items-center justify-center bg-[#ffe17c] px-4 font-body">
-        <Card className="w-full max-w-md rounded-2xl border-2 border-black bg-white text-center neo-shadow-xl">
-          <CardHeader>
-            <CardTitle className="font-display text-2xl font-extrabold text-black">
-              Subscription Inactive
+      <div className="neo-dot-pattern flex min-h-screen items-center justify-center bg-[#ffe17c] px-4 py-10 font-body">
+        <Card className="w-full max-w-2xl rounded-2xl border-2 border-black bg-white neo-shadow-xl">
+          <CardHeader className="text-center">
+            <span className="mx-auto mb-2 inline-block rounded-full border-2 border-black bg-[#171e19] px-3 py-1 text-xs font-bold uppercase text-[#ffe17c]">
+              {isPlanExpired ? "Plan Expired" : "Subscription Inactive"}
+            </span>
+            <CardTitle className="font-display text-3xl font-extrabold text-black">
+              {isPlanExpired
+                ? "Your TrueRepp Plan Has Expired"
+                : "Subscription Inactive"}
             </CardTitle>
-            <CardDescription className="font-medium text-black/75">
-              Please activate your subscription to access the dashboard.
+            <CardDescription className="mx-auto max-w-lg text-sm font-medium text-black/75">
+              Your business settings, QR code, and customer feedback are safely saved—but your public review QR link is paused until you renew.
             </CardDescription>
           </CardHeader>
+          <CardContent className="space-y-5">
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                { id: "starter", name: "Starter", price: "$10/mo", desc: "1 shop & 1 QR" },
+                { id: "professional", name: "Professional", price: "$50/mo", desc: "Up to 10 shops" },
+                { id: "enterprise", name: "Enterprise", price: "$90/mo", desc: "Up to 50+ shops" },
+              ].map((plan) => (
+                <a
+                  key={plan.id}
+                  href={getDodoCheckoutUrl(plan.id, user?.email || undefined)}
+                  className={`flex flex-col justify-between rounded-xl border-2 border-black p-4 transition ${
+                    plan.id === selectedPlan.toLowerCase()
+                      ? "bg-[#ffe17c] neo-shadow-sm"
+                      : "bg-white hover:bg-[#b7c6c2]/30"
+                  }`}
+                >
+                  <div>
+                    <p className="font-display text-lg font-extrabold text-black">
+                      {plan.name}
+                    </p>
+                    <p className="font-display text-2xl font-extrabold text-black">
+                      {plan.price}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-black/75">
+                      {plan.desc}
+                    </p>
+                  </div>
+                  <span className="neo-push-btn-sm mt-4 block w-full bg-black py-2 text-center text-xs font-bold text-white">
+                    Renew {plan.name}
+                  </span>
+                </a>
+              ))}
+            </div>
+            <div className="text-center">
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-xl border-2 border-black font-bold text-black"
+                onClick={async () => {
+                  await signOut();
+                  navigate("/auth");
+                }}
+              >
+                Sign Out
+              </Button>
+            </div>
+          </CardContent>
         </Card>
       </div>
     );
