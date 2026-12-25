@@ -13,6 +13,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,8 +31,10 @@ import {
   LayoutDashboard,
   Lock,
   LogOut,
+  MessageSquare,
   Settings,
   Shield,
+  Star,
   Trash2,
   Users,
 } from "lucide-react";
@@ -57,6 +66,8 @@ export default function Admin() {
   const [adminPassword, setAdminPassword] = useState("");
   const [savingStatusId, setSavingStatusId] = useState<string | null>(null);
   const [pendingDeleteClient, setPendingDeleteClient] = useState<ClientRow | null>(null);
+  const [selectedFeedbackClient, setSelectedFeedbackClient] =
+    useState<ClientRow | null>(null);
   const [activeTab, setActiveTab] = useState<
     "overview" | "clients" | "settings"
   >("overview");
@@ -480,7 +491,8 @@ export default function Admin() {
                     return (
                       <div
                         key={client.profile.id}
-                        className="rounded-xl border-2 border-black bg-white p-3.5 neo-shadow-sm flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
+                        onClick={() => setSelectedFeedbackClient(client)}
+                        className="cursor-pointer rounded-xl border-2 border-black bg-white p-3.5 neo-shadow-sm flex flex-col gap-3 transition-colors hover:bg-[#ffe17c]/20 md:flex-row md:items-center md:justify-between"
                       >
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
@@ -503,7 +515,10 @@ export default function Admin() {
                               : "Business not configured"}
                           </p>
                           <p className="text-xs font-medium text-black/60">
-                            Feedback entries: {client.feedbackCount}
+                            Feedback entries: {client.feedbackCount}{" "}
+                            <span className="font-bold text-black underline ml-1">
+                              Click card to view
+                            </span>
                             {business?.plan_end_date && (
                               <span className="ml-2">
                                 • Expires:{" "}
@@ -522,7 +537,10 @@ export default function Admin() {
 
                         <Button
                           variant="destructive"
-                          onClick={() => setPendingDeleteClient(client)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setPendingDeleteClient(client);
+                          }}
                           disabled={savingStatusId === client.profile.id}
                           className="shrink-0 gap-1.5 font-bold"
                         >
@@ -639,6 +657,87 @@ export default function Admin() {
         </div>
       </main>
     </div>
+
+      {/* Client Feedback Entries Dialog */}
+      <Dialog
+        open={Boolean(selectedFeedbackClient)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedFeedbackClient(null);
+        }}
+      >
+        <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto rounded-2xl border-2 border-black bg-white neo-shadow-xl">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 font-display text-2xl font-extrabold text-black">
+              <MessageSquare className="h-5 w-5 text-black" />
+              {selectedFeedbackClient?.business?.name || "Client"} Feedback
+            </DialogTitle>
+            <DialogDescription className="text-xs font-bold text-black/65">
+              {selectedFeedbackClient?.profile.email} •{" "}
+              {selectedFeedbackClient?.feedbackCount || 0} total entries
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="mt-2 space-y-3">
+            {(() => {
+              const bizId = selectedFeedbackClient?.business?.id;
+              const clientFeedbacks = bizId
+                ? feedbacks
+                    .filter((f) => f.business_id === bizId)
+                    .sort(
+                      (a, b) =>
+                        new Date(b.created_at).getTime() -
+                        new Date(a.created_at).getTime(),
+                    )
+                : [];
+
+              if (clientFeedbacks.length === 0) {
+                return (
+                  <div className="rounded-xl border-2 border-dashed border-zinc-300 bg-[#f4f4f5] p-6 text-center text-sm font-medium text-black/65">
+                    No feedback entries yet for this account.
+                  </div>
+                );
+              }
+
+              return clientFeedbacks.map((fb) => (
+                <div
+                  key={fb.id}
+                  className="rounded-xl border-2 border-black bg-[#f4f4f5] p-4"
+                >
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <Star
+                          key={star}
+                          className={`h-4 w-4 ${
+                            star <= fb.rating
+                              ? "fill-[#ffbc2e] text-black"
+                              : "text-zinc-300"
+                          }`}
+                        />
+                      ))}
+                      <span className="ml-1.5 rounded-full border border-black bg-[#ffe17c] px-2 py-0.5 text-[11px] font-extrabold text-black">
+                        {fb.rating}/5
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-bold text-black/55">
+                      {new Date(fb.created_at).toLocaleString("en-US", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </span>
+                  </div>
+                  <p className="whitespace-pre-wrap text-sm font-medium leading-relaxed text-black">
+                    {fb.message || "No written message provided."}
+                  </p>
+                </div>
+              ));
+            })()}
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <AlertDialog
         open={Boolean(pendingDeleteClient)}
