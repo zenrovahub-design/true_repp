@@ -34,8 +34,14 @@ export default function PaymentSuccess() {
 
     const normalizedPlan =
       p === "professional" || p === "enterprise" ? p : "starter";
+    const startDate = new Date();
+    const endDate = new Date(startDate.getTime() + 30 * 24 * 60 * 60 * 1000);
     void supabase.auth.updateUser({
-      data: { selectedPlan: normalizedPlan },
+      data: {
+        selectedPlan: normalizedPlan,
+        planStartDate: startDate.toISOString(),
+        planEndDate: endDate.toISOString(),
+      },
     });
   }, [planParam]);
 

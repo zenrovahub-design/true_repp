@@ -341,6 +341,25 @@ export default function Dashboard() {
       : selectedPlan === "professional"
         ? 10
         : 1;
+  const planStartIso = String(
+    user?.user_metadata?.planStartDate ||
+      user?.created_at ||
+      new Date().toISOString(),
+  );
+  const planStartObj = new Date(planStartIso);
+  const planEndObj = user?.user_metadata?.planEndDate
+    ? new Date(String(user.user_metadata.planEndDate))
+    : new Date(planStartObj.getTime() + 30 * 24 * 60 * 60 * 1000);
+  const formatPlanDate = (date: Date) =>
+    date.toLocaleDateString("en-US", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  const daysRemaining = Math.max(
+    0,
+    Math.ceil((planEndObj.getTime() - Date.now()) / (1000 * 60 * 60 * 24)),
+  );
   const monthlyGoalStorageKey = business
     ? `True Repp_monthly_goal_${business.id}`
     : user
@@ -893,7 +912,7 @@ export default function Dashboard() {
           <div className="px-3 pt-3.5 pb-1">
             <div
               onClick={() => {
-                handleTabChange("configuration");
+                handleTabChange("profile");
                 setTimeout(() => {
                   const el = document.getElementById("upgrade-plan-card");
                   el?.scrollIntoView({ behavior: "smooth" });
@@ -922,7 +941,7 @@ export default function Dashboard() {
           <div className="py-3 flex shrink-0 justify-center">
             <div
               onClick={() => {
-                handleTabChange("configuration");
+                handleTabChange("profile");
                 setTimeout(() => {
                   const el = document.getElementById("upgrade-plan-card");
                   el?.scrollIntoView({ behavior: "smooth" });
@@ -2288,9 +2307,132 @@ export default function Dashboard() {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+          )}
 
-              {/* Subscription & Upgrade Plan Card */}
-              <Card id="upgrade-plan-card" className="glass-card glass-card-hover scroll-mt-20">
+          {activeTab === "profile" && (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <Card className="glass-card glass-card-hover">
+                <CardHeader>
+                  <CardTitle>Profile Settings</CardTitle>
+                  <CardDescription>
+                    Update your account profile and login security
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label>Email</Label>
+                    <Input
+                      value={user?.email ?? ""}
+                      readOnly
+                      className="border-slate-200 bg-slate-100"
+                    />
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label>First Name</Label>
+                      <Input
+                        value={profileFirstName}
+                        onChange={(e) => setProfileFirstName(e.target.value)}
+                        placeholder="First name"
+                        className="border-slate-200 bg-white/85"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Last Name</Label>
+                      <Input
+                        value={profileLastName}
+                        onChange={(e) => setProfileLastName(e.target.value)}
+                        placeholder="Last name"
+                        className="border-slate-200 bg-white/85"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>New Password</Label>
+                    <div className="relative">
+                      <Input
+                        type={showProfilePassword ? "text" : "password"}
+                        value={profilePassword}
+                        onChange={(e) => setProfilePassword(e.target.value)}
+                        placeholder="Leave blank to keep current password"
+                        className="border-slate-200 bg-white/85 pr-10"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowProfilePassword((prev) => !prev)}
+                        className="absolute inset-y-0 right-2 inline-flex items-center text-slate-500 transition-colors hover:text-slate-800"
+                        aria-label={
+                          showProfilePassword
+                            ? "Hide password"
+                            : "Show password"
+                        }
+                      >
+                        {showProfilePassword ? (
+                          <EyeOff className="h-4 w-4" />
+                        ) : (
+                          <Eye className="h-4 w-4" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  <Button
+                    onClick={saveProfileSettings}
+                    disabled={isSavingProfile}
+                  >
+                    {isSavingProfile ? "Saving..." : "Save Profile"}
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card className="glass-card glass-card-hover">
+                <CardHeader>
+                  <CardTitle>Monthly Review Goal</CardTitle>
+                  <CardDescription>
+                    Add or edit your monthly target for collected feedback
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label>Monthly Goal Target</Label>
+                    <Input
+                      type="number"
+                      min={1}
+                      step={1}
+                      value={monthlyGoalConfig}
+                      onChange={(e) =>
+                        setMonthlyGoalConfig(
+                          Math.max(1, Number(e.target.value || 1)),
+                        )
+                      }
+                      className="border-slate-200 bg-white/85"
+                    />
+                  </div>
+
+                  <div className="rounded-xl border border-slate-300/80 bg-white/80 px-4 py-3 text-sm text-slate-700">
+                    Current progress: {feedbackThisMonth} of {monthlyGoal} this
+                    month ({monthlyProgress}%)
+                  </div>
+
+                  <div className="rounded-xl border border-slate-300/80 bg-white/80 px-4 py-3 text-sm text-slate-700">
+                    Recommended baseline based on active channels:{" "}
+                    {recommendedMonthlyGoal}
+                  </div>
+
+                  <Button onClick={saveMonthlyGoal} disabled={isSavingGoal}>
+                    {isSavingGoal ? "Saving..." : "Save Monthly Goal"}
+                  </Button>
+                </CardContent>
+              </Card>
+
+              {/* Subscription & Upgrade Plan Card in Profile */}
+              <Card
+                id="upgrade-plan-card"
+                className="glass-card glass-card-hover scroll-mt-20 lg:col-span-2"
+              >
                 <CardHeader>
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
@@ -2298,7 +2440,7 @@ export default function Dashboard() {
                         Subscription &amp; Upgrade Plan
                       </CardTitle>
                       <CardDescription className="font-medium text-black/70">
-                        Upgrade your plan anytime to unlock more shops, QR codes, and team seats.
+                        View your plan validity dates or upgrade anytime for more shops and QR codes.
                       </CardDescription>
                     </div>
                     <span className="inline-flex items-center gap-1.5 self-start rounded-full border-2 border-black bg-[#ffe17c] px-3.5 py-1 text-xs font-bold uppercase text-black sm:self-auto">
@@ -2306,7 +2448,37 @@ export default function Dashboard() {
                     </span>
                   </div>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="space-y-6">
+                  {/* Plan Start Date, Expiry Date & Remaining Days */}
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="rounded-xl border-2 border-black bg-[#f4f4f5] p-3.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-black/60">
+                        Plan Start Date
+                      </p>
+                      <p className="mt-1 font-display text-lg font-extrabold text-black">
+                        {formatPlanDate(planStartObj)}
+                      </p>
+                    </div>
+                    <div className="rounded-xl border-2 border-black bg-[#ffe17c] p-3.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-black/60">
+                        Plan Expiry Date
+                      </p>
+                      <p className="mt-1 font-display text-lg font-extrabold text-black">
+                        {formatPlanDate(planEndObj)}
+                      </p>
+                    </div>
+                    <div className="rounded-xl border-2 border-black bg-[#171e19] p-3.5 text-white">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#b7c6c2]">
+                        Billing Cycle Status
+                      </p>
+                      <p className="mt-1 font-display text-lg font-extrabold text-[#ffe17c]">
+                        {daysRemaining > 0
+                          ? `${daysRemaining} days remaining`
+                          : "Renewal due"}
+                      </p>
+                    </div>
+                  </div>
+
                   <div className="grid gap-4 md:grid-cols-3">
                     {[
                       {
@@ -2429,126 +2601,6 @@ export default function Dashboard() {
                       );
                     })}
                   </div>
-                </CardContent>
-              </Card>
-            </div>
-          )}
-
-          {activeTab === "profile" && (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <Card className="glass-card glass-card-hover">
-                <CardHeader>
-                  <CardTitle>Profile Settings</CardTitle>
-                  <CardDescription>
-                    Update your account profile and login security
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label>Email</Label>
-                    <Input
-                      value={user?.email ?? ""}
-                      readOnly
-                      className="border-slate-200 bg-slate-100"
-                    />
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="space-y-2">
-                      <Label>First Name</Label>
-                      <Input
-                        value={profileFirstName}
-                        onChange={(e) => setProfileFirstName(e.target.value)}
-                        placeholder="First name"
-                        className="border-slate-200 bg-white/85"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Last Name</Label>
-                      <Input
-                        value={profileLastName}
-                        onChange={(e) => setProfileLastName(e.target.value)}
-                        placeholder="Last name"
-                        className="border-slate-200 bg-white/85"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label>New Password</Label>
-                    <div className="relative">
-                      <Input
-                        type={showProfilePassword ? "text" : "password"}
-                        value={profilePassword}
-                        onChange={(e) => setProfilePassword(e.target.value)}
-                        placeholder="Leave blank to keep current password"
-                        className="border-slate-200 bg-white/85 pr-10"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowProfilePassword((prev) => !prev)}
-                        className="absolute inset-y-0 right-2 inline-flex items-center text-slate-500 transition-colors hover:text-slate-800"
-                        aria-label={
-                          showProfilePassword
-                            ? "Hide password"
-                            : "Show password"
-                        }
-                      >
-                        {showProfilePassword ? (
-                          <EyeOff className="h-4 w-4" />
-                        ) : (
-                          <Eye className="h-4 w-4" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
-
-                  <Button
-                    onClick={saveProfileSettings}
-                    disabled={isSavingProfile}
-                  >
-                    {isSavingProfile ? "Saving..." : "Save Profile"}
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="glass-card glass-card-hover">
-                <CardHeader>
-                  <CardTitle>Monthly Review Goal</CardTitle>
-                  <CardDescription>
-                    Add or edit your monthly target for collected feedback
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label>Monthly Goal Target</Label>
-                    <Input
-                      type="number"
-                      min={1}
-                      step={1}
-                      value={monthlyGoalConfig}
-                      onChange={(e) =>
-                        setMonthlyGoalConfig(
-                          Math.max(1, Number(e.target.value || 1)),
-                        )
-                      }
-                      className="border-slate-200 bg-white/85"
-                    />
-                  </div>
-
-                  <div className="rounded-xl border border-slate-300/80 bg-white/80 px-4 py-3 text-sm text-slate-700">
-                    Current progress: {feedbackThisMonth} of {monthlyGoal} this
-                    month ({monthlyProgress}%)
-                  </div>
-
-                  <div className="rounded-xl border border-slate-300/80 bg-white/80 px-4 py-3 text-sm text-slate-700">
-                    Recommended baseline based on active channels:{" "}
-                    {recommendedMonthlyGoal}
-                  </div>
-
-                  <Button onClick={saveMonthlyGoal} disabled={isSavingGoal}>
-                    {isSavingGoal ? "Saving..." : "Save Monthly Goal"}
-                  </Button>
                 </CardContent>
               </Card>
             </div>
