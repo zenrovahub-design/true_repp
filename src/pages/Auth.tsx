@@ -34,7 +34,7 @@ const signupPlans: Array<{
   {
     id: "professional",
     name: "Professional",
-    price: "$40/month",
+    price: "$50/month",
     description: "Up to 10 shops & 10 QR management, analytics & admin seats.",
   },
   {
@@ -319,15 +319,7 @@ export default function Auth() {
 
               {!isLogin && selectedPlan && (
                 <div className="pt-1 text-center">
-                  <a
-                    href={getDodoCheckoutUrl(selectedPlan, email)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-bold text-black underline hover:opacity-70"
-                  >
-                    ⚡ Direct Test Checkout without password ➔
-                  </a>
-                  <p className="mt-1 text-[11px] font-medium text-black/60">
+                  <p className="text-[11px] font-medium text-black/60">
                     🔒 Secure checkout powered by Dodo Payments
                   </p>
                 </div>

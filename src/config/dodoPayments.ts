@@ -2,16 +2,16 @@
  * Dodo Payments Configuration & Helpers
  */
 
-const DEFAULT_TEST_LINKS: Record<string, string> = {
-  starter: "https://test.checkout.dodopayments.com/buy/pdt_0Nq5zd9D6UMIN0T4kNMqV",
-  professional: "https://test.checkout.dodopayments.com/buy/pdt_0Nq5ztRuOpbMqmKgNFGgJ",
-  enterprise: "https://test.checkout.dodopayments.com/buy/pdt_0Nq60Aqurt1I5dhCXUOaV",
+const DEFAULT_LIVE_LINKS: Record<string, string> = {
+  starter: "https://checkout.dodopayments.com/buy/pdt_0Nq6MQefP8pzSga1JkhsC",
+  professional: "https://checkout.dodopayments.com/buy/pdt_0Nq6MQO3ggRLcHXw0721p",
+  enterprise: "https://checkout.dodopayments.com/buy/pdt_0Nq6MQ3aTjKKeAJdaJEQ3",
 };
 
 export const DODO_PAYMENT_LINKS: Record<string, string> = {
-  starter: import.meta.env.VITE_DODO_STARTER_URL || DEFAULT_TEST_LINKS.starter,
-  professional: import.meta.env.VITE_DODO_PROFESSIONAL_URL || DEFAULT_TEST_LINKS.professional,
-  enterprise: import.meta.env.VITE_DODO_ENTERPRISE_URL || DEFAULT_TEST_LINKS.enterprise,
+  starter: import.meta.env.VITE_DODO_STARTER_URL || DEFAULT_LIVE_LINKS.starter,
+  professional: import.meta.env.VITE_DODO_PROFESSIONAL_URL || DEFAULT_LIVE_LINKS.professional,
+  enterprise: import.meta.env.VITE_DODO_ENTERPRISE_URL || DEFAULT_LIVE_LINKS.enterprise,
 };
 
 /**
@@ -24,8 +24,8 @@ export const getDodoCheckoutUrl = (
   const normalizedPlan = (planId || "starter").toLowerCase();
   const baseCheckoutUrl =
     DODO_PAYMENT_LINKS[normalizedPlan] ||
-    DEFAULT_TEST_LINKS[normalizedPlan] ||
-    DEFAULT_TEST_LINKS.starter;
+    DEFAULT_LIVE_LINKS[normalizedPlan] ||
+    DEFAULT_LIVE_LINKS.starter;
 
   try {
     const url = new URL(baseCheckoutUrl);
@@ -47,7 +47,7 @@ export const getDodoCheckoutUrl = (
     return url.toString();
   } catch (err) {
     console.error("Error formatting Dodo checkout URL:", err);
-    return baseCheckoutUrl || DEFAULT_TEST_LINKS.starter;
+    return baseCheckoutUrl || DEFAULT_LIVE_LINKS.starter;
   }
 };
 

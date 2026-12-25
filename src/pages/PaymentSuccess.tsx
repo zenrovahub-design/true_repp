@@ -22,7 +22,7 @@ export default function PaymentSuccess() {
     const p = planParam.toLowerCase();
     if (p === "professional") {
       setPlanName("Professional Plan");
-      setPrice("$40");
+      setPrice("$50");
     } else if (p === "enterprise") {
       setPlanName("Enterprise Plan");
       setPrice("$90");

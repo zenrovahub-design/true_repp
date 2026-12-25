@@ -197,7 +197,7 @@ const pricingPlans = [
   {
     id: "professional",
     name: "Professional",
-    price: "40",
+    price: "50",
     desc: "For growing brands & multi-shop teams",
     features: [
       "Up to 10 shops & 10 QR management",
