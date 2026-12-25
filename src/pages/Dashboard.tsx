@@ -346,6 +346,13 @@ export default function Dashboard() {
       : selectedPlan === "professional"
         ? 10
         : 1;
+  const reviewLinkLimit =
+    selectedPlan === "enterprise"
+      ? 50
+      : selectedPlan === "professional"
+        ? 10
+        : 1;
+  const canAddReviewLink = reviewLinks.length < reviewLinkLimit;
   const planStartIso = String(
     business?.plan_start_date ||
       user?.user_metadata?.planStartDate ||
@@ -707,6 +714,13 @@ export default function Dashboard() {
 
   const addReviewLink = async () => {
     if (!business) return;
+
+    if (!canAddReviewLink) {
+      toast.error(
+        `Your ${selectedPlan} plan allows up to ${reviewLinkLimit} shop/platform link${reviewLinkLimit > 1 ? "s" : ""}. Upgrade your plan to add more.`,
+      );
+      return;
+    }
 
     const trimmedUrl = newUrl.trim();
     let platformName = newPlatform.trim();
@@ -2067,9 +2081,12 @@ export default function Dashboard() {
                 <CardHeader>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <CardTitle className="flex items-center gap-2">
+                      <CardTitle className="flex items-center gap-2.5">
                         <Link className="h-5 w-5 text-blue-600" />
-                        Review Platforms
+                        <span>Review Platforms</span>
+                        <span className="rounded-full border-2 border-black bg-[#ffe17c] px-2.5 py-0.5 text-xs font-extrabold text-black">
+                          {reviewLinks.length}/{reviewLinkLimit}
+                        </span>
                       </CardTitle>
                       <CardDescription>
                         Manage destinations for positive reviews
@@ -2171,12 +2188,33 @@ export default function Dashboard() {
                   </div>
 
                   <div className="space-y-2 border-t border-gray-200 pt-4">
+                    {!canAddReviewLink && (
+                      <div className="mb-3 flex flex-col gap-2 rounded-xl border-2 border-black bg-[#ffe17c] p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="text-xs font-bold text-black">
+                          You&apos;ve reached your <span className="capitalize">{selectedPlan}</span> plan limit ({reviewLinkLimit}/{reviewLinkLimit} shop/platform). Upgrade to add up to 10 or 50!
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleTabChange("profile");
+                            setTimeout(() => {
+                              const el = document.getElementById("upgrade-plan-card");
+                              el?.scrollIntoView({ behavior: "smooth" });
+                            }, 100);
+                          }}
+                          className="neo-push-btn-sm shrink-0 bg-black px-3.5 py-1.5 text-xs font-bold text-[#ffe17c]"
+                        >
+                          Upgrade Plan
+                        </button>
+                      </div>
+                    )}
                     <div className="flex items-center justify-between">
                       <Label>Add New Platform</Label>
                       <button
                         type="button"
                         onClick={() => setNewPlatform("Google")}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-slate-50 transition"
+                        disabled={!canAddReviewLink}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-700 shadow-2xs hover:bg-slate-50 transition disabled:opacity-50"
                       >
                         <GoogleLogo className="h-3 w-3" />
                         Set to Google
@@ -2188,6 +2226,7 @@ export default function Dashboard() {
                           placeholder="Platform name (e.g. Google)"
                           value={newPlatform}
                           onChange={(e) => setNewPlatform(e.target.value)}
+                          disabled={!canAddReviewLink}
                           className={`border-slate-200 bg-white/85 ${
                             newPlatform.toLowerCase().includes("google") ? "pl-9" : ""
                           }`}
@@ -2203,10 +2242,12 @@ export default function Dashboard() {
                         value={newUrl}
                         onChange={(e) => handleUrlChange(e.target.value)}
                         onPaste={handleUrlPaste}
+                        disabled={!canAddReviewLink}
                         className="border-slate-200 bg-white/85"
                       />
                       <Button
                         onClick={addReviewLink}
+                        disabled={!canAddReviewLink}
                         className="whitespace-nowrap"
                       >
                         <Plus className="mr-1 h-4 w-4" /> Add
